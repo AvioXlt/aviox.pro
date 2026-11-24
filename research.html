@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research data — OrniSwarm flapping-wing drone | AvioX</title>
+<meta name="description" content="Engineering data for the OrniSwarm ornithopter: bench measurements, flapping-flight calculations (Reynolds, Strouhal, reduced frequency, power), drive-authority analysis, flight-model results, design history and test plan. Every number tagged measured, calculated or modelled.">
+<link rel="canonical" href="https://aviox.pro/research.html">
+<meta name="theme-color" content="#f2efe6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AvioX">
+<meta property="og:title" content="OrniSwarm ornithopter — research data">
+<meta property="og:description" content="Bench data, calculations and flight-model results for a 26 g 3D-printed flapping-wing drone. Measured vs modelled, labelled.">
+<meta property="og:url" content="https://aviox.pro/research.html">
+<meta property="og:image" content="https://aviox.pro/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"OrniSwarm ornithopter — research data","dateModified":"2026-11-24","url":"https://aviox.pro/research.html","author":{"@type":"Organization","name":"AvioX","url":"https://aviox.pro/"},"isPartOf":{"@type":"WebSite","name":"AvioX","url":"https://aviox.pro/"},"about":["ornithopter","flapping-wing micro air vehicle","biomimicry"]}
+</script>
+</head>
+<body class="research">
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AvioX home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 17 C11 9 5 7 2 9 C4 14 9 17 16 17Z M16 17 C21 9 27 7 30 9 C28 14 23 17 16 17Z M16 17 C12 20 8 24 7 27 C11 26 14 22 16 17Z M16 17 C20 20 24 24 25 27 C21 26 18 22 16 17Z" fill="none" stroke="currentColor" stroke-width="1.1"/><line x1="16" y1="11" x2="16" y2="25" stroke="currentColor" stroke-width="1.4"/></svg>
+      AvioX
+    </a>
+    <ul>
+      <li><a class="link" href="./">Index</a></li>
+      <li><a class="link" href="builds.html">Builds</a></li>
+      <li><a class="link" href="research.html" aria-current="page">Data</a></li>
+      <li><a class="link" href="./#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow mono rv">Research notes · OrniSwarm ornithopter</div>
+    <h1 class="rv">The <em>data</em>.</h1>
+    <p class="lede rv">Engineering data for a 3D-printed flapping-wing drone: what was measured on the bench, what was calculated from it, and what is still a simulation. Each number is labelled, and none of them claims flight performance the v8 aircraft hasn't flown yet.</p>
+    <div class="status mono rv">
+      <span><b>Status</b> 24 Nov 2026</span>
+      <span>v8 airframe built</span>
+      <span>Not yet flown in this configuration</span>
+    </div>
+    <div class="legend rv" aria-label="Label legend">
+      <span class="tag t-meas">Measured</span><span class="tag t-calc">Calculated</span><span class="tag t-model">Model</span><span class="tag t-design">Design</span><span class="tag t-assumed">Assumed</span>
+    </div>
+    <div class="hero-cta rv">
+      <a class="btn solid" href="research/orniswarm_data.csv" download>Data (CSV)</a>
+      <a class="btn" href="research/orniswarm_calc.py" download>Calculation script (Python)</a>
+    </div>
+    <ol class="index-list mono rv">
+      <li><a href="#summary"><span class="n">I</span><b>Summary</b></a></li>
+      <li><a href="#config"><span class="n">II</span><b>Configuration</b></a></li>
+      <li><a href="#measured"><span class="n">III</span><b>Measurements</b></a></li>
+      <li><a href="#calc"><span class="n">IV</span><b>Calculations</b></a></li>
+      <li><a href="#authority"><span class="n">V</span><b>Drive authority</b></a></li>
+      <li><a href="#model"><span class="n">VI</span><b>Flight model</b></a></li>
+      <li><a href="#history"><span class="n">VII</span><b>History &amp; failures</b></a></li>
+      <li><a href="#tests"><span class="n">VIII</span><b>Next tests</b></a></li>
+      <li><a href="#methods"><span class="n">IX</span><b>Methods &amp; refs</b></a></li>
+    </ol>
+  </div>
+</header>
+
+<main>
+
+<!-- I -->
+<section class="specimen" id="summary">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">I — Summary</span></div>
+    <h2>What is <em>known</em>, and what isn't</h2>
+    <div class="prose">
+      <p class="first">OrniSwarm is a motor-driven ornithopter of about 26 g: membrane wings spanning about 0.46 m, a printed three-stage gearbox and an ESP32-S3 with a camera. It's designed as the unit for a leaderless swarm. Since October it has gone through six design iterations, from v3 to v8.1. An earlier, heavier prototype made a short flight in September 2026.</p>
+      <ul class="findings">
+        <li><span class="tag t-meas">Measured</span> In still air on the bench, v4's wings loaded the motor to about 22 % of its free speed: 2.73 Hz with wings on, 12.63 Hz with them off. That's 7–13× the load the first model predicted, and it drove every redesign since, including the ratio going from 1:69.9 to 1:167.8.</li>
+        <li><span class="tag t-model">Model</span> A large membrane wing with a flapping root rib flutters and loses 10–30 g of thrust. Tying the membrane's trailing root corner to the body turned a 235 mm wing from −17 g to +4 g of spare thrust. This is the main wing result, and it hasn't been tested in flight.</li>
+        <li><span class="tag t-model">Model</span> v8 has about +6.2 g of spare thrust at full throttle. It flies level at about 2.8 Hz and 0.41 A, which gives roughly 17.5 min on 150 mAh. The model's error is about ±3 g of thrust, as large as the margin itself.</li>
+        <li><span class="tag t-calc">Calculated</span> At cruise, Re ≈ 2.8×10⁴, St ≈ 0.19, k ≈ 0.15 and J ≈ 2.2. That puts it at the low edge of the Strouhal band that flying animals cruise in, in an unsteady regime, and closer to forward flight than to hovering.</li>
+        <li><span class="tag t-assumed">Open</span> The motor's winding resistance hasn't been measured. It decides whether the drive keeps the wings moving when gusts load them (section V). None of v5–v8 has flown yet.</li>
+      </ul>
+      <p class="muted small">Related work: TU Delft's DelFly flapping-wing MAVs, and Festo's eMotionButterflies (2015), a coordinated indoor swarm. What this project adds: a fully printable, open design at around 25 g, with a membrane anchor instead of a root rib and a swarm link over ESP-NOW.</p>
+    </div>
+  </div>
+</section>
+
+<!-- II -->
+<section class="specimen" id="config">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">II — Configuration</span><span class="mono muted">v8.1</span></div>
+    <h2>Aircraft <em>configuration</em></h2>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Item</th><th>Value</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Item">All-up mass</td><td data-label="Value">25.9 g (26.9 g with the 1.4 g tail servo mounted forward)</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Centre of gravity</td><td data-label="Value">21.9 % MAC (CAD); 22.5–23.4 % expected on the real build</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Wing</td><td data-label="Value">2 × 230 mm long, 108 mm root chord, semi-elliptic planform, 6 µm PET film</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Wing structure</td><td data-label="Value">1.5 mm carbon leading-edge spar, 0.8 mm carbon vein at 18°, no root rib; the membrane's trailing root corner is pinned to the body on two 1 mm carbon struts</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Wing area · span · aspect ratio</td><td data-label="Value">0.039 m² · ≈ 0.46 m · 5.4</td><td data-label="Type"><span class="tag t-calc">Calculated</span></td></tr>
+          <tr><td data-label="Item">Stroke</td><td data-label="Value">101° (+55.6° / −45.4°), crank-rocker linkage, wings geared together at the root</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Gear train</td><td data-label="Value">1 : 167.8 = 8:54 (m 0.4) · 8:51 (m 0.45) · 10:39 (m 0.55). Stages 1–2 helical 10° (contact ratio 1.45 / 1.41), stage 3 spur. Tough PLA, 0.2 mm nozzle</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Crash fuse</td><td data-label="Value">Two 0.8 mm carbon pins at the wing root that break at about 141 N·mm (301 N·mm at the crank), so a wing strike breaks them before any gear, yet they hold 1.95× the worst flight load</td><td data-label="Type"><span class="tag t-model">Model</span></td></tr>
+          <tr><td data-label="Item">Motor</td><td data-label="Value">BetaFPV 7 × 16 mm coreless, 0.8 mm shaft. KV taken as 19,000 rpm/V until the label is read</td><td data-label="Type"><span class="tag t-assumed">Assumed</span></td></tr>
+          <tr><td data-label="Item">Battery</td><td data-label="Value">1S 280 mAh LiHV, 6.87 g (bench and first flights); 1S 150 mAh LiPo, 4.20 g</td><td data-label="Type"><span class="tag t-meas">Measured</span></td></tr>
+          <tr><td data-label="Item">Avionics</td><td data-label="Value">XIAO ESP32-S3 Sense (OV2640 camera), WiFi control page, brushed motor driver</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Tail</td><td data-label="Value">Rotating V-tail, 11° nose-down incidence, on a 2 × 1 mm carbon keel tube; 1.4 g linear servo</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+          <tr><td data-label="Item">Fuselage</td><td data-label="Value">2 × 1 mm carbon spine rods; printed frames sized against the crash case</td><td data-label="Type"><span class="tag t-design">Design</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- III -->
+<section class="specimen" id="measured">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">III — Measurements</span><span class="mono muted">Bench</span></div>
+    <h2>Measured on the <em>bench</em></h2>
+    <div class="prose"><p>So far, these are the only measured numbers. Everything else on this page is calculated or simulated.</p></div>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Quantity</th><th class="num">Value</th><th>Method</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Quantity">v4 flap rate, full throttle, wings on</td><td data-label="Value" class="num">2.73 Hz</td><td data-label="Method">120 fps video, ~25 steady cycles; frame rate checked from the audio track</td><td data-label="Date">2026-11-04</td></tr>
+          <tr><td data-label="Quantity">v4 flap rate, full throttle, wings off</td><td data-label="Value" class="num">12.63 Hz</td><td data-label="Method">240 fps video</td><td data-label="Date">2026-11-04</td></tr>
+          <tr><td data-label="Quantity">v4 wing synchronisation</td><td data-label="Value" class="num">in sync, full stroke, no jam</td><td data-label="Method">Bench video</td><td data-label="Date">2026-11-04</td></tr>
+          <tr><td data-label="Quantity">v4 body without wings, tail, servo</td><td data-label="Value" class="num">17.88 g</td><td data-label="Method">Scale</td><td data-label="Date">2026-11-04</td></tr>
+          <tr><td data-label="Quantity">v4 wing panel, each</td><td data-label="Value" class="num">1.60 g</td><td data-label="Method">Scale (CAD said 1.05 g: +52 %)</td><td data-label="Date">2026-11-04</td></tr>
+          <tr><td data-label="Quantity">v8 airframe: gearbox + wings + keel + anchor</td><td data-label="Value" class="num">8.21 g</td><td data-label="Method">Scale (CAD said 9.47 g: −13 %, most likely print infill)</td><td data-label="Date">2026-11-15</td></tr>
+          <tr><td data-label="Quantity">1S 150 mAh LiPo with lead</td><td data-label="Value" class="num">4.20 g</td><td data-label="Method">Scale</td><td data-label="Date">2026-11-19</td></tr>
+          <tr><td data-label="Quantity">1S 280 mAh LiHV with plug</td><td data-label="Value" class="num">6.87 g</td><td data-label="Method">Scale</td><td data-label="Date">2026-11-19</td></tr>
+          <tr><td data-label="Quantity">v6 swung quickly down through the air</td><td data-label="Value" class="num">gearbox creaks, flapping stalls</td><td data-label="Method">Observation. Matches the model: 65 N·mm stall torque vs 86–102 N·mm air load</td><td data-label="Date">2026-11-13</td></tr>
+          <tr><td data-label="Quantity">Printed gearbox, motor off</td><td data-label="Value" class="num">back-drives when the wing side is pushed</td><td data-label="Method">Observation. Not self-locking, as designed</td><td data-label="Date">2026-11-14</td></tr>
+          <tr><td data-label="Quantity">v8 keel on the up-stroke</td><td data-label="Value" class="num">bends up a little</td><td data-label="Method">Observation. Estimated ~3.5 mm at the anchor, ~3° of tail incidence (calculated)</td><td data-label="Date">2026-11-15</td></tr>
+          <tr><td data-label="Quantity">September prototype</td><td data-label="Value" class="num">27.5 g, short flight</td><td data-label="Method">Video only, no logged data</td><td data-label="Date">~2026-09-06</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Caveat on the v4 run: the motor driver was powered from the board's 3.3 V regulator, not the battery, so 2.73 Hz is a lower bound. From the measured flap rates and the 1:69.93 ratio: motor ≈ 11,500 rpm loaded vs ≈ 53,000 rpm free (ratio 0.22), meaning the motor ran close to stall. <span class="tag t-calc">Calculated</span></p>
+  </div>
+</section>
+
+<!-- IV -->
+<section class="specimen" id="calc">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">IV — Calculations</span><span class="mono muted">v8 at the model's cruise point</span></div>
+    <h2>Flapping-flight <em>numbers</em></h2>
+    <div class="prose"><p>Inputs: v8 geometry (Design), and the flight model's cruise point, 22.6 g at U = 5.0 m/s and f = 2.8 Hz, with tip excursion A = 0.336 m (Model). Air at 20 °C: ρ = 1.204 kg/m³, ν = 1.51×10⁻⁵ m²/s. The <a href="research/orniswarm_calc.py">script</a> reproduces every value below.</p></div>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Quantity</th><th>Formula</th><th class="num">Value</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Quantity">Wing area (both)</td><td data-label="Formula" class="f">S = 2 · πRc/4</td><td data-label="Value" class="num">0.039 m²</td><td data-label="What it means">Semi-elliptic planform, R = 230 mm, c = 108 mm</td></tr>
+          <tr><td data-label="Quantity">Mean chord</td><td data-label="Formula" class="f">c̄ = S/(2R)</td><td data-label="Value" class="num">84.8 mm</td><td data-label="What it means"></td></tr>
+          <tr><td data-label="Quantity">Aspect ratio</td><td data-label="Formula" class="f">AR = b²/S</td><td data-label="Value" class="num">5.4</td><td data-label="What it means">b ≈ 2R, hinge offset ignored</td></tr>
+          <tr><td data-label="Quantity">Wing loading</td><td data-label="Formula" class="f">mg/S</td><td data-label="Value" class="num">5.7 N/m² (22.6 g) · 6.5 N/m² (25.9 g)</td><td data-label="What it means">About 0.6 kg/m²</td></tr>
+          <tr><td data-label="Quantity">Reynolds number</td><td data-label="Formula" class="f">Re = U c̄/ν</td><td data-label="Value" class="num">2.8 × 10⁴</td><td data-label="What it means">Inside the 2–5 × 10⁴ range the model's force coefficients were measured at</td></tr>
+          <tr><td data-label="Quantity">Strouhal number</td><td data-label="Formula" class="f">St = f A/U</td><td data-label="Value" class="num">0.19</td><td data-label="What it means">Cruising birds, bats and insects sit at 0.2–0.4 (Taylor et al. 2003). Slightly low: a slower cruise or a larger amplitude would raise it</td></tr>
+          <tr><td data-label="Quantity">Reduced frequency</td><td data-label="Formula" class="f">k = π f c̄/U</td><td data-label="Value" class="num">0.15</td><td data-label="What it means">Above ~0.05 (common rule of thumb), so the flow is unsteady and the model's Wagner lag and added-mass terms matter</td></tr>
+          <tr><td data-label="Quantity">Advance ratio</td><td data-label="Formula" class="f">J = U/(2Φ f R)</td><td data-label="Value" class="num">2.2</td><td data-label="What it means">J &gt; 1: forward-flight dominated, closer to a flapping fixed wing than a hovering insect</td></tr>
+          <tr><td data-label="Quantity">Mean wingtip flapping speed</td><td data-label="Formula" class="f">2Φ f R</td><td data-label="Value" class="num">2.27 m/s</td><td data-label="What it means">Φ = 101° in radians</td></tr>
+          <tr><td data-label="Quantity">Bird-scaling wingbeat</td><td data-label="Formula" class="f">m<sup>3/8</sup> g<sup>1/2</sup> b<sup>−23/24</sup> S<sup>−1/3</sup> ρ<sup>−3/8</sup></td><td data-label="Value" class="num">4.4 Hz</td><td data-label="What it means">Pennycuick's bird formula. The model cruises at 2.8 Hz: this membrane wing works at a lower frequency than a bird of the same size</td></tr>
+          <tr><td data-label="Quantity">No-load flap rate</td><td data-label="Formula" class="f">KV·V/(60 N)</td><td data-label="Value" class="num">7.2 Hz (3.8 V) · 8.2 Hz (4.35 V)</td><td data-label="What it means">With the assumed KV; upper limit, the real rate is lower under load</td></tr>
+          <tr><td data-label="Quantity">Induced power</td><td data-label="Formula" class="f">1.2 W²/(2ρU·πb²/4)</td><td data-label="Value" class="num">0.029 W</td><td data-label="What it means">Momentum theory</td></tr>
+          <tr><td data-label="Quantity">Body drag power</td><td data-label="Formula" class="f">½ρU³·C<sub>D</sub>A</td><td data-label="Value" class="num">0.074 W</td><td data-label="What it means">Bare gearbox, C<sub>D</sub>A = 9.8 × 10⁻⁴ m² (v5 frontal area)</td></tr>
+          <tr><td data-label="Quantity">Wing profile power</td><td data-label="Formula" class="f">½ρU³·S·C<sub>D0</sub></td><td data-label="Value" class="num">0.117 W</td><td data-label="What it means">C<sub>D0</sub> = 0.04, forward speed only</td></tr>
+          <tr><td data-label="Quantity">Aerodynamic power, lower bound</td><td data-label="Formula" class="f">sum</td><td data-label="Value" class="num">0.22 W</td><td data-label="What it means">Ignores the extra profile drag from flapping, so the real figure is higher</td></tr>
+          <tr><td data-label="Quantity">Electrical power into the motor</td><td data-label="Formula" class="f">(0.41 − 0.15) A × 3.7 V</td><td data-label="Value" class="num">0.96 W</td><td data-label="What it means">Model cruise current minus the electronics</td></tr>
+          <tr><td data-label="Quantity">Implied motor-to-air efficiency</td><td data-label="Formula" class="f">P<sub>aero</sub>/P<sub>motor</sub></td><td data-label="Value" class="num">≥ 0.23</td><td data-label="What it means">The whole chain has to reach at least this for the model's 0.41 A to hold. The v4 bench suggests the losses are larger (section VI)</td></tr>
+          <tr><td data-label="Quantity">Flight time, 150 mAh</td><td data-label="Formula" class="f">0.8 C/I</td><td data-label="Value" class="num">17.6 min</td><td data-label="What it means">Matches the model's 17.5 min</td></tr>
+          <tr><td data-label="Quantity">Flight time, 280 mAh</td><td data-label="Formula" class="f">0.8 C/I</td><td data-label="Value" class="num">≤ 32.8 min</td><td data-label="What it means">At the same current. The extra 2.7 g raises it; the model gives ~25–28 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">All of these are <span class="tag t-calc">Calculated</span> from model kinematics, so they are only as good as the cruise point (U, f, A) the flight model predicts. They get recomputed from measured kinematics after the first filmed flights.</p>
+  </div>
+</section>
+
+<!-- V -->
+<section class="specimen" id="authority">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">V — Drive authority</span><span class="mono muted">Waiting on one measurement</span></div>
+    <h2>Can the air <em>stop</em> the wings?</h2>
+    <div class="prose">
+      <p>Design rule: only the motor should move the wings. A gust, or the body being pulled down, must not stall the stroke. What decides it is the motor's stall torque at the crank, compared with the peak air-load torque. The flight model gives an air load of <b>94–110 N·mm</b> at the crank for v8, between trim and "pulled down" (2× the lift load).</p>
+      <p class="f">τ<sub>stall,crank</sub> = K<sub>t</sub> · (V/R<sub>w</sub>) · N · η, &nbsp; K<sub>t</sub> = 60/(2π·KV) = 0.503 mN·m/A, V = 3.8 V, N = 167.8, η = 0.77</p>
+      <p>Check: the same formula with the motor modelled in the simulation (50,000 rpm at 3.7 V, 1.0 Ω) gives 338 N·mm. The simulation itself gave 330 N·mm.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th class="num">Winding resistance R<sub>w</sub></th><th class="num">Stall torque at crank</th><th class="num">Air load as % of stall</th><th>Expected behaviour</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Winding resistance Rw" class="num">0.5 Ω</td><td data-label="Stall torque at crank" class="num">494 N·mm</td><td data-label="Air load as % of stall" class="num">19–22 %</td><td data-label="Expected behaviour">Holds the stroke</td></tr>
+          <tr><td data-label="Winding resistance Rw" class="num">0.75 Ω</td><td data-label="Stall torque at crank" class="num">329 N·mm</td><td data-label="Air load as % of stall" class="num">29–33 %</td><td data-label="Expected behaviour">Holds (the v8 simulation case)</td></tr>
+          <tr class="hl"><td data-label="Winding resistance Rw" class="num">1.0 Ω</td><td data-label="Stall torque at crank" class="num">247 N·mm</td><td data-label="Air load as % of stall" class="num">38–45 %</td><td data-label="Expected behaviour">Holds</td></tr>
+          <tr><td data-label="Winding resistance Rw" class="num">1.25 Ω</td><td data-label="Stall torque at crank" class="num">197 N·mm</td><td data-label="Air load as % of stall" class="num">48–56 %</td><td data-label="Expected behaviour">Holds; flap rate drops up to a few % when pulled down</td></tr>
+          <tr><td data-label="Winding resistance Rw" class="num">1.5 Ω</td><td data-label="Stall torque at crank" class="num">165 N·mm</td><td data-label="Air load as % of stall" class="num">57–67 %</td><td data-label="Expected behaviour">Marginal: re-run the model before flying</td></tr>
+          <tr><td data-label="Winding resistance Rw" class="num">2.0 Ω</td><td data-label="Stall torque at crank" class="num">123 N·mm</td><td data-label="Air load as % of stall" class="num">76–89 %</td><td data-label="Expected behaviour">Weak: raise the gear ratio</td></tr>
+          <tr><td data-label="Winding resistance Rw" class="num">3.0 Ω</td><td data-label="Stall torque at crank" class="num">82 N·mm</td><td data-label="Air load as % of stall" class="num">114–134 %</td><td data-label="Expected behaviour">Stalls: the regime the real v6 showed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The behaviour column comes from the flight model's reference runs. At ≤ 45 % the flap rate is unchanged when pulled down (v8). At 55–76 % it drops 1–5 % (v7 at 1:167.8). At 78–109 % it drops 5–10 % at full throttle and ~15 % at part throttle (v7 at 1:132.6). Above 100 % the crank stops and gets pushed backwards (v6, which matches what the built v6 did). Pass criterion: <b>R<sub>w</sub> ≤ ~1.25 Ω</b>; 1.25–1.5 Ω means re-running the model; above 1.5 Ω means a higher ratio. To measure: multimeter across the motor leads at several shaft positions, take the lowest reading and subtract the probe resistance. <span class="tag t-assumed">Pending</span></p>
+  </div>
+</section>
+
+<!-- VI -->
+<section class="specimen" id="model">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">VI — Flight model</span><span class="mono muted">Simulation, ±3 g</span></div>
+    <h2>Whole-craft <em>simulation</em></h2>
+    <div class="prose"><p>This is a 3D model of the whole aircraft: a flexible wing (carbon rods as beams, the film as a tension-only membrane) coupled to the motor, the gear train and the rigid-body flight dynamics. The method is in section IX. Results for v8 at 22.6 g, with the simulation's motor:</p></div>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Output</th><th class="num">v8</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Output">Spare thrust, full throttle</td><td data-label="v8" class="num">+6.2 g</td><td data-label="Note">Thrust left over at lift = weight. Model error ±3 g</td></tr>
+          <tr><td data-label="Output">Trim</td><td data-label="v8" class="num">5.0 m/s, body 11°</td><td data-label="Note">Tail 11° nose-down</td></tr>
+          <tr><td data-label="Output">Level flight</td><td data-label="v8" class="num">~65 % throttle, 2.8 Hz, 0.41 A</td><td data-label="Note">Battery current, electronics included</td></tr>
+          <tr><td data-label="Output">Flight time, 150 mAh</td><td data-label="v8" class="num">~17.5 min</td><td data-label="Note">80 % of capacity used</td></tr>
+          <tr><td data-label="Output">Static margin</td><td data-label="v8" class="num">30 % MAC</td><td data-label="Note"></td></tr>
+          <tr><td data-label="Output">Short-period mode</td><td data-label="v8" class="num">4.85 Hz, ζ 0.50</td><td data-label="Note">Damped</td></tr>
+          <tr><td data-label="Output">Phugoid</td><td data-label="v8" class="num">0.51 Hz, ζ 0.29</td><td data-label="Note">Damped</td></tr>
+          <tr><td data-label="Output">Air load vs stall torque at the crank</td><td data-label="v8" class="num">28–33 %</td><td data-label="Note">With the simulation's motor; 38–45 % with the real motor at 1.0 Ω (section V)</td></tr>
+          <tr><td data-label="Output">LE spar safety factor</td><td data-label="v8" class="num">3.7</td><td data-label="Note">1.5 mm carbon, conservative flexural strength</td></tr>
+          <tr><td data-label="Output">Adding 4.2 g of battery</td><td data-label="v8" class="num">−1 g margin</td><td data-label="Note">Weight costs little here; drag and gearbox losses matter more</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Main wing result: anchor the membrane, drop the root rib</h3>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Wing</th><th class="num">Spare thrust</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Wing">235–255 mm, root rib flaps with the wing</td><td data-label="Spare thrust" class="num">−10 to −30 g</td><td data-label="What happened">The outer wing over-twists by 30–60 %, 40–90° out of phase with the ideal feathering. The local angle of attack swings ±45°, so most of the span drags</td></tr>
+          <tr><td data-label="Wing">235 × 120 mm, trailing root corner fixed to the body</td><td data-label="Spare thrust" class="num">−17 → +4 g</td><td data-label="What happened">The membrane feathers with the air load instead of with its own inertia</td></tr>
+          <tr><td data-label="Wing">255 × 120 mm, same anchor</td><td data-label="Spare thrust" class="num">+7 to +9 g</td><td data-label="What happened">v7 wing</td></tr>
+          <tr><td data-label="Wing">Didn't fix it</td><td data-label="Spare thrust" class="num">best −4 g</td><td data-label="What happened">Extra veins, thicker or thinner veins, a trailing-edge rod, more or less slack, battens</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The anchor carries up to 2.6 N forward and +1.9 / −0.7 N vertical per wing. Changing the anchor's compliance from 300 to 5,000 N/m per wing changed the margin by less than 1 g.</p>
+
+    <h3 class="sub">Uncertainty</h3>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Source</th><th>Assumed</th><th>Effect on the margin</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Source">Gear train + linkage efficiency</td><td data-label="Assumed">0.77</td><td data-label="Effect on the margin">−3 to −4 g if it is really ~0.5. This one only pushes the numbers down</td></tr>
+          <tr><td data-label="Source">Flapping-wing force coefficients</td><td data-label="Assumed">Su et al. 2023, Re 2–5 × 10⁴</td><td data-label="Effect on the margin">±2 g</td></tr>
+          <tr><td data-label="Source">Body drag coefficient</td><td data-label="Assumed">0.5 faired / 1.05 bare</td><td data-label="Effect on the margin">±1.2 g</td></tr>
+          <tr><td data-label="Source">Motor resistance</td><td data-label="Assumed">1.0 Ω</td><td data-label="Effect on the margin">1.5 Ω costs about 2.4 g (v7)</td></tr>
+          <tr><td data-label="Source">Wing profile drag C<sub>D0</sub></td><td data-label="Assumed">0.04</td><td data-label="Effect on the margin">±0.7 g per ±0.01</td></tr>
+          <tr><td data-label="Source">Mesh of the anchored wing</td><td data-label="Assumed">—</td><td data-label="Effect on the margin">Same design scatters +3 to +9 g across meshes</td></tr>
+          <tr><td data-label="Source">Run-to-run trim fit</td><td data-label="Assumed">—</td><td data-label="Effect on the margin">±0.5–1.5 g</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>A check that failed:</b> for the v4 bench run (still air, 2.73 Hz), the model needs 0.07–0.12 W at the wings, but the motor calibration says 0.17–0.32 W went into the shaft. Either the gear train loses more than the assumed 23 %, or the model is low in still air. It's unresolved and is test 2 in section VIII.</p>
+  </div>
+</section>
+
+<!-- VII -->
+<section class="specimen" id="history">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">VII — History &amp; failures</span></div>
+    <h2>Design <em>iterations</em></h2>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>Version</th><th>Date</th><th class="num">Ratio</th><th class="num">Mass</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Version">Prototype</td><td data-label="Date">Sep 2026</td><td data-label="Ratio" class="num">—</td><td data-label="Mass" class="num">27.5 g</td><td data-label="Result">Short powered flight (video)</td></tr>
+          <tr><td data-label="Version">v3</td><td data-label="Date">18 Oct</td><td data-label="Ratio" class="num">1:69.6</td><td data-label="Mass" class="num">21.3 g CAD</td><td data-label="Result">One wing jammed: twin crank linkages fought through the gear mesh, plus a crank-gear spoke 0.38 mm into the tooth gaps</td></tr>
+          <tr><td data-label="Version">v4</td><td data-label="Date">3 Nov</td><td data-label="Ratio" class="num">1:69.93</td><td data-label="Mass" class="num">23.2 g CAD</td><td data-label="Result">Single crank, geared wing roots. Runs in sync, no jam. 2.73 Hz vs 7.3 Hz predicted (section III)</td></tr>
+          <tr><td data-label="Version">v5</td><td data-label="Date">4 Nov</td><td data-label="Ratio" class="num">1:132.6</td><td data-label="Mass" class="num">≈22.4 g</td><td data-label="Result">Re-sized from the bench data. Model: −4.1 g short of level flight; the wing doesn't feather</td></tr>
+          <tr><td data-label="Version">v6</td><td data-label="Date">5–6 Nov</td><td data-label="Ratio" class="num">1:132.6</td><td data-label="Mass" class="num">25.6 g CAD</td><td data-label="Result">0.8 mm vein, V-tail. Model −1 to −2 g. Built; stalls when swung down (motor too weak)</td></tr>
+          <tr><td data-label="Version">v7 / v7.1</td><td data-label="Date">10–11 Nov</td><td data-label="Ratio" class="num">1:167.8</td><td data-label="Mass" class="num">28.8 g CAD</td><td data-label="Result">Anchored 255 mm wing, helical stages, keel. Model +6.5 g</td></tr>
+          <tr><td data-label="Version">v8</td><td data-label="Date">11 Nov</td><td data-label="Ratio" class="num">1:167.8</td><td data-label="Mass" class="num">22.7 g CAD</td><td data-label="Result">Wing re-sized to 230 × 108 mm with 6 µm film, every part cut to the crash case. Model +6.2 g. Airframe built 15 Nov (8.21 g measured)</td></tr>
+          <tr><td data-label="Version">v8.1</td><td data-label="Date">19–21 Nov</td><td data-label="Ratio" class="num">1:167.8</td><td data-label="Mass" class="num">25.9 g CAD</td><td data-label="Result">280 mAh cell in slide-in saddles; tail on a linear servo, after the 0.4 g coil actuator couldn't hold it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">Failure log: what each one taught</h3>
+    <ul class="findings">
+      <li><b>Load model 7–13× low (v4).</b> The first wing-load model was never checked against a bench. Now every design is sized from measured data and gets a crash case.</li>
+      <li><b>Motor too weak against the air (v6).</b> Stall torque 65 N·mm vs an 86–102 N·mm air load. Drive authority is now a design rule (section V).</li>
+      <li><b>Twin cranks jammed (v3).</b> Two linkages fighting through one mesh. Fix: one crank, wings geared together, and every gear pair checked for interference in 3D.</li>
+      <li><b>Wrong driver mode (v4 firmware).</b> The controller was a real ESC that reads servo pulses, not a bare MOSFET, and it was powered from the 3.3 V pin. The lesson: confirm the driver's input stage and supply before tuning anything.</li>
+      <li><b>Flutter on big wings (simulation).</b> A flapping root rib makes the membrane twist out of phase. Fixed by anchoring the root corner (section VI).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- VIII -->
+<section class="specimen" id="tests">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">VIII — Next tests</span><span class="mono muted">In order</span></div>
+    <h2>Test <em>plan</em></h2>
+    <div class="tablewrap">
+      <table class="datatable">
+        <thead><tr><th>#</th><th>Test</th><th>Method</th><th>Decides</th><th>Expected / pass</th></tr></thead>
+        <tbody>
+          <tr><td data-label="#">1</td><td data-label="Test">Winding resistance</td><td data-label="Method">Multimeter, several shaft positions, lowest reading minus probe resistance</td><td data-label="Decides">Drive authority</td><td data-label="Expected / pass">≤ ~1.25 Ω</td></tr>
+          <tr><td data-label="#">2</td><td data-label="Test">Current, bare motor vs gearbox with wings off</td><td data-label="Method">Battery current at 100 % throttle</td><td data-label="Decides">Gear-train loss (η), the model's biggest unknown</td><td data-label="Expected / pass">The gearbox adds well under 0.05 A</td></tr>
+          <tr><td data-label="#">3</td><td data-label="Test">Static stall push</td><td data-label="Method">Rod in the LE socket pressing on a kitchen scale 50 mm from the hinge, wings level, 30 % throttle for 1–2 s</td><td data-label="Decides">Torque at the crank</td><td data-label="Expected / pass">~200 g at 1.0 Ω, ~130 g at 1.5 Ω (model)</td></tr>
+          <tr><td data-label="#">4</td><td data-label="Test">Flap rate and current vs throttle, wings on</td><td data-label="Method">240 fps video + battery current</td><td data-label="Decides">Validates the motor and wing model</td><td data-label="Expected / pass">Model: 2.8 Hz at ~65 % throttle in flight</td></tr>
+          <tr><td data-label="#">5</td><td data-label="Test">Pull-down</td><td data-label="Method">Flap rate held still vs swung hard down, at 100 % and ~65 %</td><td data-label="Decides">Drive authority in practice</td><td data-label="Expected / pass">Flap rate drops only a few %</td></tr>
+          <tr><td data-label="#">6</td><td data-label="Test">Motor-off glides</td><td data-label="Method">CG at ~22 % MAC, hand-launched over grass</td><td data-label="Decides">Tail incidence</td><td data-label="Expected / pass">Straight, steady glide</td></tr>
+          <tr><td data-label="#">7</td><td data-label="Test">Powered hand launches</td><td data-label="Method">Filmed and timed</td><td data-label="Decides">Real margin, flight time, measured U, f, A</td><td data-label="Expected / pass">Holds altitude</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The results will go on this page and into the CSV, labelled Measured, with the date and the method.</p>
+  </div>
+</section>
+
+<!-- IX -->
+<section class="specimen" id="methods">
+  <div class="wrap">
+    <div class="spec-top"><span class="mono plate-no">IX — Methods &amp; references</span></div>
+    <h2>How the numbers were <em>made</em></h2>
+    <div class="prose">
+      <p><b>CAD.</b> Parametric CadQuery model with one parameter file as the single source of truth. Gears are generated with true involute profiles. Each build runs automatic checks: tooth and pin stresses against a running envelope and a wing-strike case, contact ratio, a 3D interference sweep over the stroke, hole fits, and a minimum printable cross-section.</p>
+      <p><b>Flight model</b> (Python + numba). Flexible wing: carbon rods as beams (bending, axial, spar torsion) and PET film as a tension-only membrane with jig slack, driven at the root by the real crank-rocker kinematics. Aerodynamics on the deformed film: strip theory with revolving-wing force coefficients (Su et al. 2023), leading-edge suction, camber and camber thrust, Wagner lag, added mass of the air and momentum inflow. That's coupled to a DC motor model and the gear-train inertia. Whole craft: mass and CG from all CAD parts, V-tail, body drag from the CAD frontal area, trim, stability modes and hand launch. Checks: a film-stiffness sweep (lift within 10 %) and a vortex-lattice cross-check in PteraSoftware (attached flow, within ~10 %).</p>
+      <p><b>Limits.</b> The thrust margin carries about ±3 g of error, as large as the margins it measures. The model ranks designs well but can't promise flight. Only flight tests can.</p>
+      <h3 class="sub">References</h3>
+      <ol class="refs">
+        <li>Su, Y., Fan, X., Onoue, K., Vejdani, H., Breuer, K. S. (2023). An improved aerodynamic model for quasi-steady simulations of animal flight at moderate Reynolds numbers. arXiv:2302.09602.</li>
+        <li>Taylor, G. K., Nudds, R. L., Thomas, A. L. R. (2003). Flying and swimming animals cruise at a Strouhal number tuned for high power efficiency. <i>Nature</i> 425, 707–711. doi:10.1038/nature02000.</li>
+        <li>Pennycuick, C. J. (2001). Speeds and wingbeat frequencies of migrating birds compared with calculated benchmarks. <i>J. Exp. Biol.</i> 204, 3283–3294.</li>
+        <li>Dickinson, M. H., Lehmann, F.-O., Sane, S. P. (1999). Wing rotation and the aerodynamic basis of insect flight. <i>Science</i> 284, 1954–1960.</li>
+        <li>Ellington, C. P. (1984). The aerodynamics of hovering insect flight. <i>Phil. Trans. R. Soc. Lond. B</i> 305 (advance ratio J).</li>
+        <li>Purser, P. E., Campbell, J. P. NACA Report 823 (V-tail effectiveness).</li>
+        <li>PteraSoftware, an open-source unsteady vortex-lattice solver for flapping wings (v5.1).</li>
+      </ol>
+      <p class="muted small">Corrections are welcome: <a href="mailto:rapolas@aviox.pro">rapolas@aviox.pro</a>. Page last updated 24 Nov 2026.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2 class="rv"><a href="mailto:rapolas@aviox.pro">Start a build →</a></h2>
+      <div class="contact-row mono rv">
+        <a href="mailto:rapolas@aviox.pro">rapolas@aviox.pro</a>
+        <a href="https://www.tiktok.com/@www.aviox.lt" rel="me noopener" target="_blank">TikTok</a>
+        <a href="https://www.instagram.com/avio_x_ig/" rel="me noopener" target="_blank">Instagram</a>
+        <span class="muted">Lithuania</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap mono"><span>© 2026 AvioX</span><span>Designed &amp; built from zero</span></div></footer>
+<script src="main.js" defer></script>
+</body>
+</html>

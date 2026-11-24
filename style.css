@@ -230,3 +230,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .elevon-r{animation:elevR 6s ease-in-out infinite}
 @keyframes elevL{0%,100%{transform:scaleY(1)}20%,35%{transform:scaleY(2.2)}55%,70%{transform:scaleY(2.2)}85%{transform:scaleY(.3)}}
 @keyframes elevR{0%,100%{transform:scaleY(1)}20%,35%{transform:scaleY(2.2)}55%,70%{transform:scaleY(.3)}85%{transform:scaleY(2.2)}}
+
+/* ---------- research page ---------- */
+.research .page-hero .lede{max-width:44em}
+.status{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;color:var(--ink-2)}
+.status b{color:var(--ink);font-weight:500;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px;line-height:1.5}
+.t-meas{color:#fff;background:var(--moss);border-color:var(--moss)}
+.t-calc{color:var(--sky)}
+.t-model{color:#9a5f12;background:rgba(208,138,46,.12)}
+.t-design{color:var(--ink-2)}
+.t-assumed{color:var(--ink-2);border-style:dashed}
+.research .index-list{grid-template-columns:repeat(5,1fr);row-gap:0}
+.research .specimen h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.prose{max-width:46em;margin:28px 0 8px}
+.prose p{color:var(--ink-2);margin-bottom:16px}
+.prose p.first{font-size:1.12rem;color:var(--ink)}
+.prose b{color:var(--ink);font-weight:500}
+.prose a,.note a{color:var(--moss)}
+.small{font-size:.88rem}
+.findings{list-style:none;border-top:1px solid var(--hair-2);margin:18px 0 22px;max-width:52em}
+.findings li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--ink-2)}
+.findings li b{color:var(--ink);font-weight:500}
+.findings .tag{margin-right:8px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:26px;border-top:1px solid var(--hair-2)}
+.datatable{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+.datatable th{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--ink-3);text-align:left;padding:12px 14px 10px 0;border-bottom:1px solid var(--hair-2);vertical-align:bottom}
+.datatable td{padding:11px 14px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--ink-2)}
+.datatable td:first-child{color:var(--ink)}
+.datatable .num{font-family:var(--mono);font-size:.8rem;color:var(--ink);white-space:nowrap}
+.datatable td.num{white-space:normal;min-width:7.5em}
+.datatable .f,.prose .f{font-family:var(--mono);font-size:.78rem;color:var(--ink)}
+.datatable td.f{white-space:nowrap}
+.datatable tr.hl td{background:rgba(134,160,124,.14)}
+.note{max-width:52em;margin-top:16px;color:var(--ink-2);font-size:.9rem}
+.note b{color:var(--ink);font-weight:500}
+h3.sub{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:-.01em;margin:56px 0 0}
+.prose h3.sub{margin-top:36px}
+.refs{padding-left:1.3em;color:var(--ink-2);font-size:.92rem;margin:14px 0 22px}
+.refs li{margin-bottom:8px}
+@media (max-width:900px){.research .index-list{grid-template-columns:1fr 1fr}}
+.datatable th.num{font-family:var(--mono);font-size:.64rem;color:var(--ink-3);white-space:normal}
+.research .index-list li:nth-child(5n) a{border-right:0}
+@media (max-width:640px){
+  .tablewrap{overflow:visible}
+  .datatable{min-width:0}
+  .datatable thead{display:none}
+  .datatable tr{display:block;padding:12px 0;border-bottom:1px solid var(--hair)}
+  .datatable td,.datatable td.num,.datatable td.f{display:block;border:0;padding:3px 0;white-space:normal;min-width:0}
+  .datatable td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+  .datatable td:first-child{font-weight:500}
+  .datatable td:first-child::before{display:none}
+  .datatable td[data-label=""]::before{display:none}
+  .datatable td:empty{display:none}
+  .datatable tr.hl{background:rgba(134,160,124,.14)}
+  .datatable tr.hl td{background:none}
+}

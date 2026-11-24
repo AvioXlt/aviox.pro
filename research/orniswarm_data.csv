@@ -1,0 +1,60 @@
+id,quantity,value,unit,type,source
+R,"Wing length, root to tip (each wing)",0.23,m,DESIGN,v8 CAD
+c_root,Root chord,0.108,m,DESIGN,v8 CAD
+Phi,Stroke angle (+55.6 / -45.4 deg),101.0,deg,DESIGN,crank-rocker linkage
+A_tip,Wingtip peak-to-peak excursion,0.336,m,MODEL,"flight lab, v8 kinematics"
+eta,Gear train + linkage efficiency,0.77,-,ASSUMED,flight-lab assumption; bench suggests it may be lower
+m_lab,Mass in the flight-lab v8 runs,0.0226,kg,MODEL,flight lab v8
+m_v81,"All-up mass v8.1 (280 mAh cell, 715 motor)",0.0259,kg,DESIGN,CAD v8.1
+U,Trim speed,5.0,m/s,MODEL,flight lab v8 trim (body 11 deg)
+f_cruise,"Flap frequency, level flight",2.8,Hz,MODEL,"flight lab v8, ~65 % throttle"
+I_batt,"Battery current, level flight (incl. ~0.15 A electronics)",0.41,A,MODEL,flight lab v8
+I_elec,Electronics current (ESP32-S3 + camera),0.15,A,ASSUMED,flight-lab allowance
+V_batt,"Battery voltage, nominal",3.7,V,ASSUMED,1S LiPo
+KV,"Motor speed constant (BetaFPV 7x16, label not yet read)",19000,rpm/V,ASSUMED,maker's listing for the assumed type
+CdA_body,"Body drag area (bare gearbox, 934 mm2 x Cd 1.05)",0.00098,m^2,MODEL,v5 CAD frontal area; v8 body is smaller
+CD0,Wing profile drag coefficient,0.04,-,ASSUMED,flight-lab value
+tau_air,Peak air-load torque at the crank (min-max over trim / pulled down),94-110,N*mm,MODEL,"flight lab v8, helical 1:167.8"
+S,"Wing area, both wings  S = 2*pi*R*c/4",0.039,m^2,CALCULATED,semi-elliptic planform
+c_mean,Mean chord  c = S_wing / R,0.0848,m,CALCULATED,
+b,"Span (tip to tip, hinge offset ignored)",0.46,m,CALCULATED,~2R
+AR,Aspect ratio  b^2 / S,5.42,-,CALCULATED,
+WS_lab,Wing loading at 22.6 g  mg / S,5.68,N/m^2,CALCULATED,
+WS_v81,Wing loading at 25.9 g  mg / S,6.51,N/m^2,CALCULATED,
+N,Reduction ratio  (54/8)(51/8)(39/10),167.8,-,DESIGN,"stages 1-2 helical 10 deg, stage 3 spur"
+f0_3.8,No-load flap rate at 3.8 V  KV*V/(60*N),7.17,Hz,CALCULATED,assumed KV; real value lower under load
+f0_4.35,No-load flap rate at 4.35 V  KV*V/(60*N),8.21,Hz,CALCULATED,assumed KV; real value lower under load
+Re,Reynolds number  U*c/nu,28100.0,-,CALCULATED,forward speed only
+St,Strouhal number  f*A/U  (animals cruise at 0.2-0.4),0.188,-,CALCULATED,Taylor et al. 2003
+k,Reduced frequency  pi*f*c/U  (>0.05 = unsteady),0.149,-,CALCULATED,
+J,Advance ratio  U / (2*Phi*f*R),2.2,-,CALCULATED,Ellington 1984 definition
+U_tip,Mean wingtip flapping speed  2*Phi*f*R,2.27,m/s,CALCULATED,
+f_penny,Bird-scaling wingbeat frequency  m^3/8 g^1/2 b^-23/24 S^-1/3 rho^-3/8,4.38,Hz,CALCULATED,"Pennycuick 2001 (birds, not membranes)"
+P_ind,"Induced power  k*W^2 / (2*rho*U*pi*b^2/4), k=1.2",0.029,W,CALCULATED,momentum theory
+P_par,Body drag power  0.5*rho*U^3*CdA,0.074,W,CALCULATED,
+P_pro,"Wing profile power, forward speed only  0.5*rho*U^3*S*CD0",0.117,W,CALCULATED,ignores flapping velocity -> lower bound
+P_aero,"Aerodynamic power, lower bound",0.221,W,CALCULATED,sum of the three
+P_motor,Electrical power into the motor at level flight,0.96,W,CALCULATED,(I_batt - I_elec) * V
+eta_total,Implied motor-to-air efficiency (lower bound),0.23,-,CALCULATED,P_aero / P_motor
+t_150,"Flight time, 150 mAh, 80 % usable, at 0.41 A",17.6,min,CALCULATED,280 mAh adds 2.7 g -> current rises; lab: ~25-28 min
+t_280,"Flight time, 280 mAh, 80 % usable, at 0.41 A",32.8,min,CALCULATED,280 mAh adds 2.7 g -> current rises; lab: ~25-28 min
+Kt,Torque constant  60/(2*pi*KV),0.503,mN*m/A,CALCULATED,
+tau_0.5,"Stall torque at the crank, R = 0.5 ohm, 3.8 V  Kt*(V/R)*N*eta",494,N*mm,CALCULATED,air load = 19-22 % of it
+tau_0.75,"Stall torque at the crank, R = 0.75 ohm, 3.8 V  Kt*(V/R)*N*eta",329,N*mm,CALCULATED,air load = 29-33 % of it
+tau_1.0,"Stall torque at the crank, R = 1.0 ohm, 3.8 V  Kt*(V/R)*N*eta",247,N*mm,CALCULATED,air load = 38-45 % of it
+tau_1.25,"Stall torque at the crank, R = 1.25 ohm, 3.8 V  Kt*(V/R)*N*eta",197,N*mm,CALCULATED,air load = 48-56 % of it
+tau_1.5,"Stall torque at the crank, R = 1.5 ohm, 3.8 V  Kt*(V/R)*N*eta",165,N*mm,CALCULATED,air load = 57-67 % of it
+tau_2.0,"Stall torque at the crank, R = 2.0 ohm, 3.8 V  Kt*(V/R)*N*eta",123,N*mm,CALCULATED,air load = 76-89 % of it
+tau_3.0,"Stall torque at the crank, R = 3.0 ohm, 3.8 V  Kt*(V/R)*N*eta",82,N*mm,CALCULATED,air load = 114-134 % of it
+check_716,Check: lab 716 model motor at 1.0 ohm (lab gave 330 N*mm),338,N*mm,CALCULATED,formula vs simulation
+v4_on,"v4 flap rate, full throttle, wings on",2.73,Hz,MEASURED,"120 fps video, 2026-11-04"
+v4_off,"v4 flap rate, full throttle, wings off",12.63,Hz,MEASURED,"240 fps video, 2026-11-04"
+v4_N,v4 reduction ratio,69.93,-,DESIGN,"10:45, 10:42, 10:37"
+v4_rpm_on,"v4 motor speed, wings on  f*N*60",11500.0,rpm,CALCULATED,from the measured flap rate
+v4_rpm_off,"v4 motor speed, wings off",53000.0,rpm,CALCULATED,
+v4_ratio,Loaded / unloaded speed,0.216,-,CALCULATED,"~0.2 = motor near stall, overloaded"
+air_v8,v8 airframe: gearbox + wings + keel + anchor (measured vs CAD 9.47 g),8.21,g,MEASURED,CAD error +15 %
+panel_v4,v4 wing panel (each) (measured vs CAD 1.05 g),1.6,g,MEASURED,CAD error -34 %
+bat_150,1S 150 mAh LiPo with lead,4.2,g,MEASURED,"kitchen scale, 2026-11-19"
+bat_280,1S 280 mAh LiHV with plug,6.87,g,MEASURED,"kitchen scale, 2026-11-19"
+body_v4,"v4 body without wings, tail, servo",17.88,g,MEASURED,2026-11-04
