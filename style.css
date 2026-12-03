@@ -511,3 +511,30 @@ body::before{opacity:.5;mix-blend-mode:overlay}
   .pm .duo{grid-template-columns:1fr}
   .hero-meta{justify-content:flex-start}
 }
+
+/* ---- v10: clean visuals, motion loops, no micro-labels ---- */
+.sec-head{grid-template-columns:1fr}
+.figure-free figcaption,.platform figcaption{display:none}
+figure.loop{overflow:hidden;background:#0a0f14;border-radius:2px}
+figure.loop video{display:block;width:100%;height:100%;object-fit:cover}
+.duo{grid-template-columns:1fr 1fr}
+.duo figure{overflow:hidden}
+.duo figure img{width:100%;height:100%;object-fit:cover}
+.proof b{margin-bottom:0;font-size:clamp(1.4rem,2.4vw,2rem)}
+.criteria{gap:10px}
+.chip{font-family:var(--sans);font-size:.92rem;letter-spacing:0;text-transform:none}
+.compare .row span:first-child{font-family:var(--sans);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.steps li{padding-top:22px}
+.contact{background:var(--paper-2)}
+.contact-lines li{grid-template-columns:1fr}
+.contact-lines li span{color:var(--ink-2)}
+.social{display:flex;gap:22px;margin-top:22px}
+.social a{color:var(--ink-2);text-decoration:none}
+.social a:hover{color:var(--moss)}
+.datasheet caption{display:none}
+@media (max-width:900px){
+.compare .row span:first-child{font-family:var(--sans);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.pm .duo{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){figure.loop video{display:none}figure.loop{background:#0a0f14 center/cover no-repeat}}
+.compare .row.head span{font-family:var(--sans)!important;font-size:.9rem!important;letter-spacing:0!important;text-transform:none!important}
