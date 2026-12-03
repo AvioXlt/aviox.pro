@@ -423,13 +423,13 @@ body::before{opacity:.5;mix-blend-mode:overlay}
 .t-model{color:#e0a95a;background:rgba(208,138,46,.14)}
 
 /* sky hero */
-.hero.sky{min-height:min(92svh,940px);display:flex;align-items:flex-end;padding:120px 0 0;background:#4079ba url("media/sky-hero-1920.webp") 33% 68%/150% auto no-repeat;color:#f3f5f1;overflow:hidden}
+.hero.sky{min-height:min(92svh,940px);display:flex;align-items:flex-end;padding:120px 0 0;background:#4079ba url("media/sky-hero-1920.webp") 50% 40%/cover no-repeat;color:#f3f5f1;overflow:hidden}
 .hero.sky::before{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,12,18,.78) 0%,rgba(8,12,18,.5) 38%,rgba(8,12,18,0) 66%),
   linear-gradient(0deg,var(--paper) 0%,rgba(12,16,14,.55) 18%,rgba(12,16,14,0) 42%)}
 .hero.sky .wrap{position:relative;z-index:2;width:100%}
 .hero.sky .eyebrow{color:#cfe0c4}
-.hero.sky h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,9vw,8.2rem);line-height:.92;letter-spacing:-.045em;margin:18px 0 24px;max-width:8.5em;text-wrap:balance}
+.hero.sky h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,7.4vw,7rem);line-height:.92;letter-spacing:-.045em;margin:18px 0 24px;max-width:8.5em;text-wrap:balance}
 .hero.sky h1 em{color:#cfe0c4;font-style:italic}
 .hero.sky .lede{color:#d6ddd3;max-width:34em}
 .hero.sky .lede strong{color:#fff}
@@ -504,7 +504,7 @@ body::before{opacity:.5;mix-blend-mode:overlay}
   .compare .row{grid-template-columns:1fr 1fr;gap:6px 16px}
   .compare .row span:first-child{grid-column:1/-1;color:var(--ink-3);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
   .compare .row.head span:first-child{display:none}
-  .hero.sky{background-size:260% auto;background-position:61% -80px;min-height:auto;padding-top:min(300px,62vw)}
+  .hero.sky{background-size:200% auto;background-position:64% -30px;min-height:auto;padding-top:min(300px,62vw)}
   .hero.sky::before{background:linear-gradient(0deg,var(--paper) 0%,rgba(12,16,14,.8) 38%,rgba(8,12,18,.25) 68%,rgba(8,12,18,.1) 100%)}
 }
 @media (max-width:560px){
