@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Research data — OrniSwarm flapping-wing drone | AvioX</title>
+<title>Research data: OrniSwarm flapping-wing drone | AvioX</title>
 <meta name="description" content="Engineering data for the OrniSwarm ornithopter: bench measurements, flapping-flight calculations (Reynolds, Strouhal, reduced frequency, power), drive-authority analysis, flight-model results, design history and test plan. Every number tagged measured, calculated or modelled.">
 <link rel="canonical" href="https://aviox.pro/research.html">
 <meta name="theme-color" content="#0c100e">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AvioX">
-<meta property="og:title" content="OrniSwarm ornithopter — research data">
+<meta property="og:title" content="OrniSwarm ornithopter research data">
 <meta property="og:description" content="Bench data, calculations and flight-model results for a 26 g 3D-printed flapping-wing drone. Measured vs modelled, labelled.">
 <meta property="og:url" content="https://aviox.pro/research.html">
 <meta property="og:image" content="https://aviox.pro/media/og.jpg">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"OrniSwarm ornithopter — research data","dateModified":"2026-11-24","url":"https://aviox.pro/research.html","author":{"@type":"Organization","name":"AvioX","url":"https://aviox.pro/"},"isPartOf":{"@type":"WebSite","name":"AvioX","url":"https://aviox.pro/"},"about":["ornithopter","flapping-wing micro air vehicle","biomimicry"]}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"OrniSwarm ornithopter research data","dateModified":"2026-11-24","url":"https://aviox.pro/research.html","author":{"@type":"Organization","name":"AvioX","url":"https://aviox.pro/"},"isPartOf":{"@type":"WebSite","name":"AvioX","url":"https://aviox.pro/"},"about":["ornithopter","flapping-wing micro air vehicle","biomimicry"]}
 </script>
 </head>
 <body class="research">
@@ -27,7 +27,7 @@
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="./" aria-label="AvioX home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 17 C11 9 5 7 2 9 C4 14 9 17 16 17Z M16 17 C21 9 27 7 30 9 C28 14 23 17 16 17Z M16 17 C12 20 8 24 7 27 C11 26 14 22 16 17Z M16 17 C20 20 24 24 25 27 C21 26 18 22 16 17Z" fill="none" stroke="currentColor" stroke-width="1.1"/><line x1="16" y1="11" x2="16" y2="25" stroke="currentColor" stroke-width="1.4"/></svg>AvioX</a>
-    <div class="nav-right"><ul><li class="hide-sm"><a class="link" href="./#approach">Approach</a></li><li class="hide-sm"><a class="link" href="builds.html">Platforms</a></li><li class="hide-sm"><a class="link" href="./#capabilities">Capabilities</a></li><li class="hide-sm"><a class="link" href="./#rnd">R&amp;D</a></li><li class=""><a class="link" href="./#contact">Contact</a></li></ul><a class="lang" href="lt/" hreflang="lt" lang="lt">LT</a></div>
+    <div class="nav-right"><ul><li class="hide-sm"><a class="link" href="builds.html">Projects</a></li><li class="hide-sm"><a class="link" href="./#how">How we work</a></li><li class=""><a class="link" href="./#contact">Contact</a></li></ul><a class="lang" href="lt/" hreflang="lt" lang="lt">LT</a></div>
   </div>
 </nav>
 
@@ -67,7 +67,6 @@
 <!-- I -->
 <section class="specimen" id="summary">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">I — Summary</span></div>
     <h2>What is <em>known</em>, and what isn't</h2>
     <div class="prose">
       <p class="first">OrniSwarm is a motor-driven ornithopter of about 26 g: membrane wings spanning about 0.46 m, a printed three-stage gearbox and an ESP32-S3 with a camera. It's designed as the unit for a leaderless swarm. Since October it has gone through six design iterations, from v3 to v8.1. An earlier, heavier prototype made a short flight in September 2026.</p>
@@ -86,7 +85,6 @@
 <!-- II -->
 <section class="specimen" id="config">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">II — Configuration</span><span class="mono muted">v8.1</span></div>
     <h2>Aircraft <em>configuration</em></h2>
     <div class="tablewrap">
       <table class="datatable">
@@ -114,7 +112,6 @@
 <!-- III -->
 <section class="specimen" id="measured">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">III — Measurements</span><span class="mono muted">Bench</span></div>
     <h2>Measured on the <em>bench</em></h2>
     <div class="prose"><p>So far, these are the only measured numbers. Everything else on this page is calculated or simulated.</p></div>
     <div class="tablewrap">
@@ -143,7 +140,6 @@
 <!-- IV -->
 <section class="specimen" id="calc">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">IV — Calculations</span><span class="mono muted">v8 at the model's cruise point</span></div>
     <h2>Flapping-flight <em>numbers</em></h2>
     <div class="prose"><p>Inputs: v8 geometry (Design), and the flight model's cruise point, 22.6 g at U = 5.0 m/s and f = 2.8 Hz, with tip excursion A = 0.336 m (Model). Air at 20 °C: ρ = 1.204 kg/m³, ν = 1.51×10⁻⁵ m²/s. The <a href="research/orniswarm_calc.py">script</a> reproduces every value below.</p></div>
     <div class="tablewrap">
@@ -179,7 +175,6 @@
 <!-- V -->
 <section class="specimen" id="authority">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">V — Drive authority</span><span class="mono muted">Waiting on one measurement</span></div>
     <h2>Can the air <em>stop</em> the wings?</h2>
     <div class="prose">
       <p>Design rule: only the motor should move the wings. A gust, or the body being pulled down, must not stall the stroke. What decides it is the motor's stall torque at the crank, compared with the peak air-load torque. The flight model gives an air load of <b>94–110 N·mm</b> at the crank for v8, between trim and "pulled down" (2× the lift load).</p>
@@ -207,7 +202,6 @@
 <!-- VI -->
 <section class="specimen" id="model">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">VI — Flight model</span><span class="mono muted">Simulation, ±3 g</span></div>
     <h2>Whole-craft <em>simulation</em></h2>
     <div class="prose"><p>This is a 3D model of the whole aircraft: a flexible wing (carbon rods as beams, the film as a tension-only membrane) coupled to the motor, the gear train and the rigid-body flight dynamics. The method is in section IX. Results for v8 at 22.6 g, with the simulation's motor:</p></div>
     <div class="tablewrap">
@@ -252,8 +246,8 @@
           <tr><td data-label="Source">Body drag coefficient</td><td data-label="Assumed">0.5 faired / 1.05 bare</td><td data-label="Effect on the margin">±1.2 g</td></tr>
           <tr><td data-label="Source">Motor resistance</td><td data-label="Assumed">1.0 Ω</td><td data-label="Effect on the margin">1.5 Ω costs about 2.4 g (v7)</td></tr>
           <tr><td data-label="Source">Wing profile drag C<sub>D0</sub></td><td data-label="Assumed">0.04</td><td data-label="Effect on the margin">±0.7 g per ±0.01</td></tr>
-          <tr><td data-label="Source">Mesh of the anchored wing</td><td data-label="Assumed">—</td><td data-label="Effect on the margin">Same design scatters +3 to +9 g across meshes</td></tr>
-          <tr><td data-label="Source">Run-to-run trim fit</td><td data-label="Assumed">—</td><td data-label="Effect on the margin">±0.5–1.5 g</td></tr>
+          <tr><td data-label="Source">Mesh of the anchored wing</td><td data-label="Assumed">n/a</td><td data-label="Effect on the margin">Same design scatters +3 to +9 g across meshes</td></tr>
+          <tr><td data-label="Source">Run-to-run trim fit</td><td data-label="Assumed">n/a</td><td data-label="Effect on the margin">±0.5–1.5 g</td></tr>
         </tbody>
       </table>
     </div>
@@ -264,13 +258,12 @@
 <!-- VII -->
 <section class="specimen" id="history">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">VII — History &amp; failures</span></div>
     <h2>Design <em>iterations</em></h2>
     <div class="tablewrap">
       <table class="datatable">
         <thead><tr><th>Version</th><th>Date</th><th class="num">Ratio</th><th class="num">Mass</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td data-label="Version">Prototype</td><td data-label="Date">Sep 2026</td><td data-label="Ratio" class="num">—</td><td data-label="Mass" class="num">27.5 g</td><td data-label="Result">Short powered flight (video)</td></tr>
+          <tr><td data-label="Version">Prototype</td><td data-label="Date">Sep 2026</td><td data-label="Ratio" class="num">n/a</td><td data-label="Mass" class="num">27.5 g</td><td data-label="Result">Short powered flight (video)</td></tr>
           <tr><td data-label="Version">v3</td><td data-label="Date">18 Oct</td><td data-label="Ratio" class="num">1:69.6</td><td data-label="Mass" class="num">21.3 g CAD</td><td data-label="Result">One wing jammed: twin crank linkages fought through the gear mesh, plus a crank-gear spoke 0.38 mm into the tooth gaps</td></tr>
           <tr><td data-label="Version">v4</td><td data-label="Date">3 Nov</td><td data-label="Ratio" class="num">1:69.93</td><td data-label="Mass" class="num">23.2 g CAD</td><td data-label="Result">Single crank, geared wing roots. Runs in sync, no jam. 2.73 Hz vs 7.3 Hz predicted (section III)</td></tr>
           <tr><td data-label="Version">v5</td><td data-label="Date">4 Nov</td><td data-label="Ratio" class="num">1:132.6</td><td data-label="Mass" class="num">≈22.4 g</td><td data-label="Result">Re-sized from the bench data. Model: −4.1 g short of level flight; the wing doesn't feather</td></tr>
@@ -295,7 +288,6 @@
 <!-- VIII -->
 <section class="specimen" id="tests">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">VIII — Next tests</span><span class="mono muted">In order</span></div>
     <h2>Test <em>plan</em></h2>
     <div class="tablewrap">
       <table class="datatable">
@@ -318,7 +310,6 @@
 <!-- IX -->
 <section class="specimen" id="methods">
   <div class="wrap">
-    <div class="spec-top"><span class="mono plate-no">IX — Methods &amp; references</span></div>
     <h2>How the numbers were <em>made</em></h2>
     <div class="prose">
       <p><b>CAD.</b> Parametric CadQuery model with one parameter file as the single source of truth. Gears are generated with true involute profiles. Each build runs automatic checks: tooth and pin stresses against a running envelope and a wing-strike case, contact ratio, a 3D interference sweep over the stroke, hole fits, and a minimum printable cross-section.</p>
@@ -342,8 +333,8 @@
   <section class="band contact" id="contact">
     <div class="wrap contact-grid">
       <div class="rv">
-        <h2>Tell us what&#8217;s <em>needed.</em></h2>
-        <p class="intro">Send the requirement: mission, range, payload and timeline. We reply with questions or a proposal for a call.</p>
+        <h2>Tell us what you <em>need.</em></h2>
+        <p class="intro">A few lines about the job is enough. We reply with questions or a time for a call.</p>
       </div>
       <div class="rv">
         <ul class="contact-lines">
@@ -357,7 +348,7 @@
   </section>
 </main>
 
-<footer><div class="wrap mono"><span>© 2026 AvioX</span><span>UAV engineering · Lithuania</span></div></footer>
+<footer><div class="wrap"><span>© 2026 AvioX</span><span>Custom drones and automation, Lithuania</span></div></footer>
 <script src="main.js" defer></script>
 </body>
 </html>
